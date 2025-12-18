@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Деректер базасы және SQL</title>
+
+<style>
+body{
+ font-family: Arial, sans-serif;
+ background:#eef2f3;
+ margin:0;
+}
+header{
+ background:#1e2f40;
+ color:white;
+ padding:20px;
+ text-align:center;
+}
+nav button{
+ margin:5px;
+ padding:10px 15px;
+ border:none;
+ background:#3498db;
+ color:white;
+ border-radius:5px;
+ cursor:pointer;
+}
+nav button:hover{background:#2c80b4;}
+section{
+ display:none;
+ background:white;
+ margin:15px;
+ padding:20px;
+ border-radius:8px;
+}
+h2{color:#2c3e50;}
+code{
+ background:#f4f4f4;
+ padding:5px;
+ display:block;
+ margin:5px 0;
+}
+</style>
+
+<script>
+function show(id){
+ document.querySelectorAll("section").forEach(s=>s.style.display="none");
+ document.getElementById(id).style.display="block";
+}
+
+function checkTest(){
+ let score=0;
+ const answers=["b","a","c","b","a","c","b","a","c","b"];
+ for(let i=1;i<=10;i++){
+   const q=document.querySelector(`input[name="q${i}"]:checked`);
+   if(q && q.value===answers[i-1]) score++;
+ }
+ document.getElementById("result").innerHTML=
+ "Нәтиже: <b>"+score+"/10</b>";
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<h1>Деректер базасы және SQL</h1>
+<p>Колледжге арналған толық оқу сайты</p>
+<nav>
+<button onclick="show('lectures')">Лекциялар</button>
+<button onclick="show('practice')">Практика</button>
+<button onclick="show('tests')">Тест</button>
+<button onclick="show('questions')">100 сұрақ</button>
+</nav>
+</header>
+
+<!-- ЛЕКЦИЯЛАР -->
+<section id="lectures">
+<h2>📘 10 ҰЗАҚ ЛЕКЦИЯ</h2>
+
+<h3>1-лекция. Деректер базасы туралы жалпы түсінік</h3>
+<p>
+Деректер базасы — ақпаратты сақтауға, өңдеуге және іздеуге арналған арнайы
+ұйымдастырылған жүйе. Қазіргі кезде барлық мекемелер, банктер, оқу орындары
+деректер базасын қолданады.
+</p>
+<p>
+Деректер базасының негізгі мақсаты — ақпаратты қауіпсіз, жүйелі және
+жылдам қолжетімді ету.
+</p>
+
+<h3>2-лекция. Деректер базасын басқару жүйесі (ДББЖ)</h3>
+<p>
+ДББЖ — деректер базасын құруға, басқаруға және өңдеуге арналған бағдарлама.
+</p>
+<ul>
+<li>MySQL</li>
+<li>PostgreSQL</li>
+<li>Oracle</li>
+<li>MS SQL Server</li>
+</ul>
+
+<h3>3-лекция. Реляциялық деректер базасы</h3>
+<p>
+Реляциялық деректер базасы ақпаратты кесте түрінде сақтайды.
+Кесте жолдар мен бағандардан тұрады.
+</p>
+<p>
+Әр кестеде негізгі кілт (Primary Key) болады.
+</p>
+
+<h3>4-лекция. SQL тіліне кіріспе</h3>
+<p>
+SQL (Structured Query Language) — деректер базасымен жұмыс істеуге арналған
+арнайы тіл.
+</p>
+<p>
+SQL командалары:
+</p>
+<ul>
+<li>DDL – деректер құрылымын басқару</li>
+<li>DML – деректермен жұмыс</li>
+<li>DQL – деректерді сұрау</li>
+</ul>
+
+<h3>5-лекция. CREATE және DROP командалары</h3>
+<p>CREATE командасы кесте құру үшін қолданылады:</p>
+<code>
+CREATE TABLE student (
+ id INT PRIMARY KEY,
+ name VARCHAR(50),
+ age INT
+);
+</code>
+<p>DROP командасы кестені жояды.</p>
+
+<h3>6-лекция. INSERT, UPDATE, DELETE</h3>
+<code>
+INSERT INTO student VALUES (1,'Ali',18);
+UPDATE student SET age=19 WHERE id=1;
+DELETE FROM student WHERE id=1;
+</code>
+
+<h3>7-лекция. SELECT операторы</h3>
+<p>
+SELECT — деректерді таңдап алу үшін қолданылады.
+</p>
+<code>
+SELECT * FROM student;
+SELECT name FROM student WHERE age>18;
+</code>
+
+<h3>8-лекция. WHERE және шарттар</h3>
+<p>
+WHERE операторы деректерді шарт бойынша сүзуге мүмкіндік береді.
+</p>
+
+<h3>9-лекция. JOIN және бірнеше кесте</h3>
+<p>
+JOIN бірнеше кестеден деректерді біріктіру үшін қолданылады.
+</p>
+
+<h3>10-лекция. Қауіпсіздік және резервтік көшіру</h3>
+<p>
+Деректерді қорғау маңызды. Қолданушы құқықтары мен резервтік көшіру
+деректерді жоғалтудан сақтайды.
+</p>
+</section>
+
+<!-- ПРАКТИКА -->
+<section id="practice">
+<h2>🛠 10 Практикалық тапсырма</h2>
+<ol>
+<li>Student кестесін құру</li>
+<li>5 студент енгізу</li>
+<li>Барлық студентті шығару</li>
+<li>Жасы 18-ден үлкендерді таңдау</li>
+<li>Бір студенттің дерегін өзгерту</li>
+<li>Бір жазбаны жою</li>
+<li>Екі кесте құру</li>
+<li>JOIN қолдану</li>
+<li>GROUP BY қолдану</li>
+<li>Қорытынды сұраныс жазу</li>
+</ol>
+</section>
+
+<!-- ТЕСТ -->
+<section id="tests">
+<h2>📝 10 Тест (автоматты)</h2>
+
+<p>1. SQL деген не?<br>
+<input type="radio" name="q1" value="a"> ОЖ<br>
+<input type="radio" name="q1" value="b"> ДБ тілі<br>
+<input type="radio" name="q1" value="c"> Браузер</p>
+
+<p>2. SELECT не үшін?<br>
+<input type="radio" name="q2" value="a"> Дерек алу<br>
+<input type="radio" name="q2" value="b"> Жою<br>
+<input type="radio" name="q2" value="c"> Құру</p>
+
+<p>3. INSERT не істейді?<br>
+<input type="radio" name="q3" value="a"> Жою<br>
+<input type="radio" name="q3" value="b"> Өзгерту<br>
+<input type="radio" name="q3" value="c"> Қосу</p>
+
+<p>4. WHERE?<br>
+<input type="radio" name="q4" value="a"> Қосу<br>
+<input type="radio" name="q4" value="b"> Шарт<br>
+<input type="radio" name="q4" value="c"> Топтау</p>
+
+<p>5. JOIN?<br>
+<input type="radio" name="q5" value="a"> Біріктіру<br>
+<input type="radio" name="q5" value="b"> Жою<br>
+<input type="radio" name="q5" value="c"> Өзгерту</p>
+
+<p>6. UPDATE?<br>
+<input type="radio" name="q6" value="a"> Қосу<br>
+<input type="radio" name="q6" value="b"> Жою<br>
+<input type="radio" name="q6" value="c"> Өзгерту</p>
+
+<p>7. DELETE?<br>
+<input type="radio" name="q7" value="a"> Қосу<br>
+<input type="radio" name="q7" value="b"> Жою<br>
+<input type="radio" name="q7" value="c"> Оқу</p>
+
+<p>8. GROUP BY?<br>
+<input type="radio" name="q8" value="a"> Топтау<br>
+<input type="radio" name="q8" value="b"> Жою<br>
+<input type="radio" name="q8" value="c"> Қосу</p>
+
+<p>9. DBMS?<br>
+<input type="radio" name="q9" value="a"> ОС<br>
+<input type="radio" name="q9" value="b"> Тіл<br>
+<input type="radio" name="q9" value="c"> ДББЖ</p>
+
+<p>10. SQL стандарты?<br>
+<input type="radio" name="q10" value="a"> ISO<br>
+<input type="radio" name="q10" value="b"> ANSI<br>
+<input type="radio" name="q10" value="c"> IEEE</p>
+
+<button onclick="checkTest()">Тексеру</button>
+<p id="result"></p>
+</section>
+
+<!-- 100 СҰРАҚ -->
+<section id="questions">
+<h2>📚 100 ТЕОРИЯЛЫҚ СҰРАҚ (SQL)</h2>
+<ol>
+<li>Деректер базасы дегеніміз не?</li>
+<li>Деректер базасының негізгі мақсаты қандай?</li>
+<li>Деректер базасын басқару жүйесі (ДББЖ) деген не?</li>
+<li>ДББЖ-нің негізгі қызметтері қандай?</li>
+<li>Реляциялық деректер базасы дегеніміз не?</li>
+<li>Кесте деген не?</li>
+<li>Жол (row) мен баған (column) дегеніміз не?</li>
+<li>Басты кілт (Primary Key) деген не?</li>
+<li>Сыртқы кілт (Foreign Key) деген не?</li>
+<li>SQL тілі не үшін қолданылады?</li>
+
+<li>SQL тілінің негізгі командалары қандай?</li>
+<li>DDL командаларына не жатады?</li>
+<li>DML командаларына не жатады?</li>
+<li>DQL дегеніміз не?</li>
+<li>CREATE командасы не істейді?</li>
+<li>DROP командасы не үшін қолданылады?</li>
+<li>ALTER командасының қызметі қандай?</li>
+<li>INSERT командасы не үшін қолданылады?</li>
+<li>UPDATE командасы не істейді?</li>
+<li>DELETE командасының қызметі қандай?</li>
+
+<li>SELECT операторы не үшін қолданылады?</li>
+<li>SELECT синтаксисі қандай?</li>
+<li>WHERE операторы не үшін керек?</li>
+<li>WHERE шарттарында қандай операторлар қолданылады?</li>
+<li>AND және OR операторларының айырмашылығы қандай?</li>
+<li>LIKE операторы не үшін қолданылады?</li>
+<li>BETWEEN операторының қызметі қандай?</li>
+<li>IN операторы не істейді?</li>
+<li>ORDER BY не үшін қолданылады?</li>
+<li>ASC және DESC деген не?</li>
+
+<li>JOIN деген не?</li>
+<li>JOIN қандай мақсатта қолданылады?</li>
+<li>INNER JOIN деген не?</li>
+<li>LEFT JOIN деген не?</li>
+<li>RIGHT JOIN деген не?</li>
+<li>FULL JOIN деген не?</li>
+<li>JOIN қолданудың артықшылықтары қандай?</li>
+<li>Бірнеше кестемен жұмыс қалай жүргізіледі?</li>
+<li>Қайталанатын деректерді қалай болдырмауға болады?</li>
+<li>Нормализация деген не?</li>
+
+<li>GROUP BY операторы не үшін қолданылады?</li>
+<li>HAVING операторының қызметі қандай?</li>
+<li>COUNT функциясы не істейді?</li>
+<li>SUM функциясы не үшін қолданылады?</li>
+<li>AVG функциясының қызметі қандай?</li>
+<li>MIN және MAX функциялары не істейді?</li>
+<li>Агрегаттық функция деген не?</li>
+<li>GROUP BY және WHERE айырмашылығы қандай?</li>
+<li>Кестені индекстеу деген не?</li>
+<li>Индекстің артықшылығы қандай?</li>
+
+<li>Индекс деген не?</li>
+<li>Индекстің түрлері қандай?</li>
+<li>UNIQUE индекс деген не?</li>
+<li>VIEW деген не?</li>
+<li>VIEW қандай мақсатта қолданылады?</li>
+<li>TRIGGER деген не?</li>
+<li>STORED PROCEDURE деген не?</li>
+<li>Транзакция деген не?</li>
+<li>COMMIT командасының қызметі қандай?</li>
+<li>ROLLBACK командасы не істейді?</li>
+
+<li>ACID қасиеттері деген не?</li>
+<li>Деректер базасының қауіпсіздігі деген не?</li>
+<li>Пайдаланушы құқықтары деген не?</li>
+<li>GRANT командасы не үшін қолданылады?</li>
+<li>REVOKE командасының қызметі қандай?</li>
+<li>Резервтік көшіру деген не?</li>
+<li>Қалпына келтіру (restore) деген не?</li>
+<li>Деректерді қорғаудың негізгі тәсілдері қандай?</li>
+<li>SQL инъекция деген не?</li>
+<li>Деректер базасының болашақтағы даму бағыттары қандай?</li>
+</ol>
+</section>
+
+<script>show('lectures');</script>
+</body>
+</html>
